@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canteen Kiosk</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00a896;
+            --primary-dark: #028090;
+            --secondary: #f9c74f;
+            --accent: #f94144;
+            --dark: #264653;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --success: #2a9d8f;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+             background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--gray-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 0.95rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links button:hover {
+            background: rgba(0, 168, 150, 0.1);
+            color: var(--primary);
+        }
+
+        .nav-links button.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .cart-badge {
+            background: var(--accent);
+            color: white;
+            border-radius: 10px;
+            padding: 0.1rem 0.4rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.3rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page */
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 6rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: white;
+            z-index: 1;
+           
+            
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.875rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 168, 150, 0.3);
+        }
+
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 168, 150, 0.4);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            color: var(--gray);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Menu Page */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .meal-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .meal-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .meal-card:hover .meal-image {
+            transform: scale(1.05);
+        }
+
+        .meal-info {
+            padding: 1.5rem;
+        }
+
+        .meal-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .meal-description {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .meal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .meal-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .add-to-cart-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .add-to-cart-btn.added {
+            background: var(--success);
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Cart Page */
+        .cart-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .cart-empty i {
+            font-size: 4rem;
+            color: var(--gray-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-empty h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .cart-empty p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .cart-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .cart-item:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cart-item-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+        }
+
+        .qty-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .qty-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .qty-display {
+            font-size: 1.1rem;
+            font-weight: 700;
+            min-width: 30px;
+            text-align: center;
+            color: var(--dark);
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .remove-btn:hover {
+            color: #d00000;
+            transform: scale(1.1);
+        }
+
+        .cart-summary {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-light);
+            font-size: 1.1rem;
+        }
+
+        .summary-row:last-of-type {
+            border-bottom: 2px solid var(--gray-light);
+            margin-bottom: 1rem;
+        }
+
+        .summary-row.total {
+            border-bottom: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            padding-top: 1.5rem;
+            margin-bottom: 0;
+        }
+
+        .points-earned {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 168, 150, 0.3);
+        }
+
+        .checkout-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 168, 150, 0.4);
+        }
+
+       /* Rewards Page */
+.points-card {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    padding: 2.5rem 1.5rem;
+    border-radius: 16px;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: white;
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 1;
+}
+
+.points-card h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    color: white;
+}
+
+.points-display {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.points-subtitle {
+    opacity: 0.9;
+    font-size: 1rem;
+    color: white;
+}
+
+.rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.reward-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.reward-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    background: white;
+}
+
+.reward-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.reward-description {
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+
+.reward-points {
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.reward-card.locked {
+    opacity: 0.9;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.reward-card.unlocked {
+    border: 2px solid var(--success);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.unlock-status {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.unlock-status.locked {
+    background: var(--gray-light);
+    color: var(--dark);
+}
+
+.unlock-status.unlocked {
+    background: var(--success);
+    color: white;
+}
+
+/* Page Header adjustments for better visibility */
+.page-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.page-header p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .checkmark {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: white;
+            font-size: 2rem;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .modal-content h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-content p {
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .modal-content strong {
+            color: var(--dark);
+        }
+
+        .modal-close {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.875rem 2.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        /* Floating Cart Animation */
+        .floating-cart-item {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            z-index: 999;
+            animation: floatToCart 1s ease forwards;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes floatToCart {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(var(--tx, 0), var(--ty, 0)) scale(0.1);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .cart-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-summary {
+                position: static;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                padding: 5rem 2rem 2rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateX(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 99;
+                justify-content: flex-start;
+                gap: 0;
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            .nav-links button {
+                width: 100%;
+                justify-content: flex-start;
+                padding: 1.2rem 1rem;
+                font-size: 1.1rem;
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+            }
+
+            .hero {
+                padding: 4rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .page {
+                padding: 1.5rem 0;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .cart-item {
+                padding: 1.2rem;
+                flex-direction: column;
+            }
+
+            .cart-item-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .cart-item-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+
+            .quantity-controls {
+                justify-content: space-between;
+                width: 100%;
+            }
+
+            .points-display {
+                font-size: 2.5rem;
+            }
+
+            .points-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .modal-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .feature-card {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .hero {
+                padding: 3rem 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin-top: 3rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .meal-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .add-to-cart-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .cart-empty {
+                padding: 3rem 1.5rem;
+            }
+
+            .cart-summary {
+                padding: 1.5rem;
+            }
+
+            .rewards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reward-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem 1rem;
+            }
+
+            .modal-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .checkmark {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+
+            .points-display {
+                font-size: 2rem;
+            }
+
+            .meal-price {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+              Canteen Kiosk
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><button onclick="showPage('home')" class="active" id="homeBtn"><i class="fas fa-home"></i> Home</button></li>
+                <li><button onclick="showPage('menu')" id="menuBtn"><i class="fas fa-utensils"></i> Menu</button></li>
+                <li><button onclick="showPage('cart')" id="cartBtn"><i class="fas fa-shopping-cart"></i> Cart<span class="cart-badge" id="cartBadge">0</span></button></li>
+                <li><button onclick="showPage('rewards')" id="rewardsBtn"><i class="fas fa-gift"></i> Rewards</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Skip the Line, Savor the Flavor</h1>
+                    <p>Pre-order delicious meals from our canteen and pick them up when you're ready. Save time and earn rewards with every purchase.</p>
+                    <button class="cta-button" onclick="showPage('menu')">Order Now <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-star"></i></div>
+                    <h3>Premium Quality</h3>
+                    <p>Fresh ingredients prepared daily by our expert culinary team</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Quick Pickup</h3>
+                    <p>Skip the queue during peak hours with our pre-order system</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-award"></i></div>
+                    <h3>Earn Rewards</h3>
+                    <p>Get 1 point for every dollar spent and unlock exclusive perks</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Page -->
+        <div id="menu" class="page">
+            <div class="page-header">
+                <h1>Our Menu</h1>
+                <p>Fresh, delicious meals prepared with care</p>
+            </div>
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cart" class="page">
+            <div class="page-header">
+                <h1>Your Cart</h1>
+            </div>
+            <div id="cartContainer">
+                <div class="cart-content">
+                    <div class="cart-items">
+                        <div class="cart-item">
+                            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop" alt="Margherita Pizza" class="cart-item-image">
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">Margherita Pizza</div>
+                                <div class="cart-item-price">$9.99 each</div>
+                                <div class="cart-item-actions">
+                                    <div class="quantity-controls">
+                                        <button class="qty-btn">−</button>
+                                        <div class="qty-display">1</div>
+                                        <button class="qty-btn">+</button>
+                                    </div>
+                                    <button class="remove-btn">
+                                        <i class="fas fa-trash"></i> Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <div class="summary-title">Order Summary</div>
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>$9.99</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Rewards Points</span>
+                            <span class="points-earned">+9 pts</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span>$9.99</span>
+                        </div>
+                        <button class="checkout-btn">
+                            <i class="fas fa-credit-card"></i> Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rewards Page -->
+        <div id="rewards" class="page">
+            <div class="page-header">
+                <h1>Rewards Program</h1>
+                <p>Your loyalty points and available rewards</p>
+            </div>
+            <div class="points-card">
+                <h2>Your Points Balance</h2>
+                <div class="points-display" id="totalPoints">0</div>
+                <p class="points-subtitle">Keep ordering to unlock more rewards</p>
+            </div>
+            <div class="rewards-grid" id="rewardsGrid"></div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <div class="checkmark"><i class="fas fa-check"></i></div>
+            <h2>Order Confirmed!</h2>
+            <div id="confirmationMessage"></div>
+            <button class="modal-close" onclick="closeModal()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script>
+        // Menu Data
+        const meals = [
+            { 
+                id: 1, 
+                name: "Classic Burger", 
+                description: "Juicy beef patty with fresh vegetables, cheese, and our special sauce", 
+                price: 8.99, 
+                image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" 
+            },
+            { 
+                id: 2, 
+                name: "Caesar Salad", 
+                description: "Crispy romaine lettuce with grilled chicken, parmesan, and croutons", 
+                price: 7.49, 
+                image: "https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400&h=300&fit=crop" 
+            },
+            { 
+                id: 3, 
+                name: "Margherita Pizza", 
+                description: "Fresh mozzarella, tomatoes, and basil on our signature thin crust", 
+                price: 9.99, 
+                image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop" 
+            },
+            { 
+                id: 4, 
+                name: "Grilled Salmon", 
+                description: "Atlantic salmon with roasted vegetables and lemon butter sauce", 
+                price: 14.99, 
+                image: "https://images.unsplash.com/photo-1485921325833-c519f76c4927?w=400&h=300&fit=crop" 
+            },
+            { 
+                id: 5, 
+                name: "Veggie Wrap", 
+                description: "Hummus, avocado, and fresh vegetables in a whole wheat tortilla", 
+                price: 6.49, 
+                image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop" 
+            },
+            { 
+                id: 6, 
+                name: "Pasta Carbonara", 
+                description: "Creamy pasta with crispy bacon, eggs, and parmesan cheese", 
+                price: 10.99, 
+                image: "https://images.unsplash.com/photo-1612874742237-6526221588e3?w=400&h=300&fit=crop" 
+            },
+            { 
+                id: 7, 
+                name: "Chicken Tacos", 
+                description: "Three soft tacos with seasoned chicken, salsa, and guacamole", 
+                price: 8.49, 
+                image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=300&fit=crop" 
+            },
+            { 
+                id: 8, 
+                name: "French Fries", 
+                description: "Crispy golden fries with sea salt and your choice of dipping sauce", 
+                price: 3.99, 
+                image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=300&fit=crop" 
+            }
+        ];
+
+        // Rewards tiers
+        const rewardsTiers = [
+            { 
+                name: "Free Fries", 
+                points: 50, 
+                description: "Complimentary order of our crispy golden fries" 
+            },
+            { 
+                name: "10% Discount", 
+                points: 100, 
+                description: "Save 10% on your next purchase" 
+            },
+            { 
+                name: "Free Beverage", 
+                points: 150, 
+                description: "Any drink of your choice, including specialty coffees" 
+            },
+            { 
+                name: "Free Burger", 
+                points: 250, 
+                description: "Classic burger on the house" 
+            },
+            { 
+                name: "20% Discount", 
+                points: 500, 
+                description: "Save 20% on your next order" 
+            }
+        ];
+
+        // State
+        let cart = [];
+        let totalPoints = 0;
+
+        // Initialize
+        function init() {
+            loadFromStorage();
+            renderMenu();
+            updateCartBadge();
+            updateRewardsPage();
+            
+            // Mobile menu toggle
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                document.getElementById('navLinks').classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                const navLinks = document.getElementById('navLinks');
+                const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                
+                if (!navLinks.contains(event.target) && !mobileMenuBtn.contains(event.target) && navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        }
+
+        // Storage functions
+        function saveToStorage() {
+            const data = JSON.stringify({ cart, totalPoints });
+            try {
+                localStorage.setItem('smartCanteenData', data);
+            } catch (e) {
+                console.log('Storage unavailable');
+            }
+        }
+
+        function loadFromStorage() {
+            try {
+                const data = localStorage.getItem('smartCanteenData');
+                if (data) {
+                    const parsed = JSON.parse(data);
+                    cart = parsed.cart || [];
+                    totalPoints = parsed.totalPoints || 0;
+                }
+            } catch (e) {
+                console.log('Storage unavailable');
+            }
+        }
+
+        // Navigation
+        function showPage(pageName) {
+            // Update pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById(pageName).classList.add('active');
+            
+            // Update nav buttons
+            const buttons = document.querySelectorAll('.nav-links button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById(pageName + 'Btn').classList.add('active');
+            
+            // Close mobile menu if open
+            document.getElementById('navLinks').classList.remove('active');
+
+            // Render cart if navigating to cart page
+            if (pageName === 'cart') {
+                renderCart();
+            } else if (pageName === 'rewards') {
+                updateRewardsPage();
+            }
+        }
+
+        // Render Menu
+        function renderMenu() {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = meals.map(meal => `
+                <div class="meal-card">
+                    <img src="${meal.image}" alt="${meal.name}" class="meal-image">
+                    <div class="meal-info">
+                        <div class="meal-name">${meal.name}</div>
+                        <div class="meal-description">${meal.description}</div>
+                        <div class="meal-footer">
+                            <div class="meal-price">$${meal.price.toFixed(2)}</div>
+                            <button class="add-to-cart-btn" id="btn-${meal.id}" onclick="addToCartWithAnimation(${meal.id})">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to Cart with Animation
+        function addToCartWithAnimation(mealId) {
+            const meal = meals.find(m => m.id === mealId);
+            const existingItem = cart.find(item => item.id === mealId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...meal, quantity: 1 });
+            }
+            
+            // Visual feedback
+            const button = document.getElementById(`btn-${mealId}`);
+            button.classList.add('added');
+            button.innerHTML = '<i class="fas fa-check"></i> Added!';
+            
+            setTimeout(() => {
+                button.classList.remove('added');
+                button.innerHTML = '<i class="fas fa-cart-plus"></i> Add to Cart';
+            }, 1000);
+            
+            // Create floating animation
+            createFloatingAnimation(mealId);
+            
+            updateCartBadge();
+            saveToStorage();
+        }
+
+        // Create floating animation
+        function createFloatingAnimation(mealId) {
+            const meal = meals.find(m => m.id === mealId);
+            const button = document.getElementById(`btn-${mealId}`);
+            const cartBtn = document.getElementById('cartBtn');
+            
+            const rect = button.getBoundingClientRect();
+            const cartRect = cartBtn.getBoundingClientRect();
+            
+            const floatingItem = document.createElement('div');
+            floatingItem.className = 'floating-cart-item';
+            floatingItem.innerHTML = '<i class="fas fa-utensils"></i>';
+            floatingItem.style.left = `${rect.left + rect.width/2 - 25}px`;
+            floatingItem.style.top = `${rect.top + window.scrollY}px`;
+            
+            // Calculate animation end point
+            const tx = cartRect.left + cartRect.width/2 - (rect.left + rect.width/2);
+            const ty = cartRect.top + cartRect.height/2 - (rect.top + rect.height/2);
+            
+            floatingItem.style.setProperty('--tx', `${tx}px`);
+            floatingItem.style.setProperty('--ty', `${ty}px`);
+            
+            document.body.appendChild(floatingItem);
+            
+            // Remove element after animation completes
+            setTimeout(() => {
+                document.body.removeChild(floatingItem);
+            }, 1000);
+        }
+
+        // Update Cart Badge
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartBadge').textContent = totalItems;
+        }
+
+        // Render Cart
+        function renderCart() {
+            const container = document.getElementById('cartContainer');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>Your cart is empty</h2>
+                        <p>Add some delicious meals to get started</p>
+                        <button class="cta-button" onclick="showPage('menu')">Browse Menu</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const pointsToEarn = Math.floor(total);
+
+            container.innerHTML = `
+                <div class="cart-content">
+                    <div class="cart-items">
+                        ${cart.map(item => `
+                            <div class="cart-item">
+                                <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                                <div class="cart-item-info">
+                                    <div class="cart-item-name">${item.name}</div>
+                                    <div class="cart-item-price">$${item.price.toFixed(2)} each</div>
+                                    <div class="cart-item-actions">
+                                        <div class="quantity-controls">
+                                            <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+                                            <div class="qty-display">${item.quantity}</div>
+                                            <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                                        </div>
+                                        <button class="remove-btn" onclick="removeFromCart(${item.id})">
+                                            <i class="fas fa-trash"></i> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <div class="summary-title">Order Summary</div>
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>$${total.toFixed(2)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Rewards Points</span>
+                            <span class="points-earned">+${pointsToEarn} pts</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span>$${total.toFixed(2)}</span>
+                        </div>
+                        <button class="checkout-btn" onclick="checkout()">
+                            <i class="fas fa-credit-card"></i> Checkout
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Update Quantity
+        function updateQuantity(mealId, change) {
+            const item = cart.find(i => i.id === mealId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(mealId);
+                } else {
+                    renderCart();
+                    updateCartBadge();
+                    saveToStorage();
+                }
+            }
+        }
+
+        // Remove from Cart
+        function removeFromCart(mealId) {
+            cart = cart.filter(item => item.id !== mealId);
+            renderCart();
+            updateCartBadge();
+            saveToStorage();
+        }
+
+        // Checkout
+        function checkout() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const pointsEarned = Math.floor(total);
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            totalPoints += pointsEarned;
+            
+            const modal = document.getElementById('confirmationModal');
+            const message = document.getElementById('confirmationMessage');
+            message.innerHTML = `
+                <p>Your order has been placed successfully!</p>
+                <p><strong>Items: ${itemCount}</strong></p>
+                <p><strong>Total: $${total.toFixed(2)}</strong></p>
+                <p class="points-earned">+${pointsEarned} points earned</p>
+                <p><strong>Total Points: ${totalPoints}</strong></p>
+            `;
+            
+            cart = [];
+            updateCartBadge();
+            saveToStorage();
+            modal.classList.add('active');
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('confirmationModal').classList.remove('active');
+            showPage('menu');
+        }
+
+        // Update Rewards Page
+        function updateRewardsPage() {
+            document.getElementById('totalPoints').textContent = totalPoints;
+            
+            const rewardsGrid = document.getElementById('rewardsGrid');
+            rewardsGrid.innerHTML = rewardsTiers.map(reward => {
+                const unlocked = totalPoints >= reward.points;
+                return `
+                    <div class="reward-card ${unlocked ? 'unlocked' : 'locked'}">
+                        <h3>${reward.name}</h3>
+                        <p class="reward-description">${reward.description}</p>
+                        <div class="reward-points">${reward.points} points required</div>
+                        <div class="unlock-status ${unlocked ? 'unlocked' : 'locked'}">
+                            ${unlocked ? 'Unlocked' : 'Locked'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Initialize app on load
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

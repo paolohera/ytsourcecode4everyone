@@ -1,0 +1,816 @@
+/* style.css - Fixed spacing for mobile */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #ffa751 0%, #ffe259 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  max-width: 900px;
+  width: 100%;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+.fox-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 20px;
+  padding: 30px 24px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+.forms-container {
+  flex: 1.2;
+  position: relative;
+  min-height: 480px;
+  border-radius: 20px;
+  padding: 30px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-card {
+  background: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+  transition: all 0.4s ease;
+  width: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateX(-50px);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  z-index: 1;
+}
+
+.form-card.active {
+  transform: translate(-50%, -50%) translateX(0);
+  opacity: 1;
+  pointer-events: all;
+  visibility: visible;
+  z-index: 2;
+}
+
+.form-card.hidden {
+  transform: translate(-50%, -50%) translateX(-50px);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  z-index: 1;
+}
+
+h2 {
+  text-align: center;
+  color: #2d3436;
+  margin-bottom: 8px; /* Increased from 6px */
+  font-size: 22px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #636e72;
+  margin-bottom: 28px; /* Increased from 24px */
+  font-size: 12px;
+}
+
+.input-group {
+  margin-bottom: 20px; /* Increased from 16px */
+}
+
+label {
+  display: block;
+  margin-bottom: 8px; /* Increased from 6px */
+  color: #2d3436;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  outline: none;
+  min-height: 48px;
+}
+
+input:focus {
+  border-color: #ff8c42;
+  box-shadow: 0 0 0 3px rgba(255,140,66,0.2);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 12px; /* Added margin top */
+  margin-bottom: 8px; /* Added margin bottom */
+  min-height: 48px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(255,107,53,0.3);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.forgot-password {
+  text-align: center;
+  margin-top: 20px; /* Increased from 16px */
+  margin-bottom: 8px; /* Added margin bottom */
+}
+
+.forgot-password a {
+  color: #ff6b35;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.forgot-password a:hover {
+  color: #ff8c42;
+}
+
+.register-btn {
+  width: 100%;
+  padding: 16px;
+  background: white;
+  color: #ff6b35;
+  border: 2px solid #ff6b35;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 24px; /* Increased from 20px */
+  min-height: 48px;
+}
+
+.register-btn:hover {
+  background: #ff6b35;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(255,107,53,0.3);
+}
+
+.register-btn:active {
+  transform: translateY(0);
+}
+
+/* Social Login Styles */
+.social-login {
+  margin-top: 24px; /* Increased from 20px */
+  text-align: center;
+}
+
+.social-divider {
+  display: flex;
+  align-items: center;
+  margin: 24px 0; /* Increased from 20px */
+}
+
+.social-divider::before,
+.social-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+.social-divider span {
+  padding: 0 12px;
+  color: #636e72;
+  font-size: 12px;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.social-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  background: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 48px;
+}
+
+.social-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.social-btn.google {
+  color: #4285F4;
+}
+
+.social-btn.github {
+  color: #333;
+}
+
+.social-btn:active {
+  transform: translateY(0);
+}
+
+.social-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Fox animations - keeping the same as before */
+.fox-container {
+  width: 160px;
+  height: 200px;
+  position: relative;
+  margin-bottom: 24px; /* Increased from 20px */
+}
+
+.ear {
+  width: 45px;
+  height: 65px;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  position: absolute;
+  top: 0;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  transition: transform 0.3s ease;
+}
+
+.ear::before {
+  content: '';
+  width: 28px;
+  height: 42px;
+  background: #fff5e6;
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.ear.left {
+  left: 12px;
+  transform: rotate(-25deg);
+}
+
+.ear.right {
+  right: 12px;
+  transform: rotate(25deg);
+}
+
+.ear.wiggle-left {
+  animation: wiggleLeft 0.5s ease;
+}
+
+.ear.wiggle-right {
+  animation: wiggleRight 0.5s ease;
+}
+
+.ear.jump {
+  animation: earJump 0.6s ease;
+}
+
+@keyframes wiggleLeft {
+  0%,100% { transform: rotate(-25deg); }
+  50% { transform: rotate(-40deg); }
+}
+
+@keyframes wiggleRight {
+  0%,100% { transform: rotate(25deg); }
+  50% { transform: rotate(40deg); }
+}
+
+@keyframes earJump {
+  0%,100% { transform: translateY(0); }
+  30% { transform: translateY(-15px); }
+  60% { transform: translateY(-8px); }
+}
+
+.fox-face {
+  width: 130px;
+  height: 130px;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  border-radius: 50% 50% 45% 45%;
+  position: absolute;
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 8px 24px rgba(255,107,53,0.3);
+  transition: transform 0.3s ease;
+}
+
+.fox-face.bounce {
+  animation: faceBounce 0.6s ease;
+}
+
+@keyframes faceBounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  30% { transform: translateX(-50%) translateY(-20px); }
+  60% { transform: translateX(-50%) translateY(-10px); }
+}
+
+.white-patch {
+  width: 85px;
+  height: 90px;
+  background: #fff5e6;
+  border-radius: 50% 50% 45% 45%;
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.eye {
+  width: 16px;
+  height: 22px;
+  background: #2d3436;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: absolute;
+  top: 32px;
+  transition: all 0.3s ease;
+}
+
+.eye.left {
+  left: 22px;
+}
+
+.eye.right {
+  right: 22px;
+}
+
+.eye.happy {
+  height: 8px;
+  border-radius: 50%;
+  top: 38px;
+}
+
+.eye-shine {
+  width: 5px;
+  height: 7px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 4px;
+  right: 3px;
+}
+
+.pupil {
+  width: 7px;
+  height: 7px;
+  background: #2d3436;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.1s ease;
+}
+
+.eye.closed {
+  height: 3px;
+  background: #2d3436;
+  border-radius: 2px;
+  top: 42px;
+}
+
+.nose {
+  width: 12px;
+  height: 10px;
+  background: #2d3436;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: absolute;
+  top: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.whiskers {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.whisker {
+  width: 35px;
+  height: 2px;
+  background: #2d3436;
+  border-radius: 2px;
+  position: absolute;
+  top: 60px;
+  transition: transform 0.3s ease;
+}
+
+.whisker.left-1 { left: -32px; transform: rotate(-8deg); }
+.whisker.left-2 { left: -29px; top: 67px; transform: rotate(-4deg); }
+.whisker.right-1 { right: -32px; transform: rotate(8deg); }
+.whisker.right-2 { right: -29px; top: 67px; transform: rotate(4deg); }
+
+.whisker.excited.left-1 { transform: rotate(-12deg); }
+.whisker.excited.left-2 { transform: rotate(-8deg); }
+.whisker.excited.right-1 { transform: rotate(12deg); }
+.whisker.excited.right-2 { transform: rotate(8deg); }
+
+.mouth {
+  width: 18px;
+  height: 11px;
+  border: 3px solid #2d3436;
+  border-top: none;
+  border-radius: 0 0 50% 50%;
+  position: absolute;
+  top: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: all 0.3s ease;
+}
+
+.mouth.big-smile {
+  width: 28px;
+  height: 15px;
+}
+
+.blush {
+  width: 14px;
+  height: 8px;
+  background: rgba(255,107,53,0.3);
+  border-radius: 50%;
+  position: absolute;
+  top: 48px;
+}
+
+.blush.left { left: 6px; }
+.blush.right { right: 6px; }
+
+.paw {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  border-radius: 50%;
+  position: absolute;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(255,107,53,0.3);
+}
+
+.paw::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: #2d3436;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.paw::after {
+  content: '';
+  width: 18px;
+  height: 8px;
+  background: #2d3436;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.paw.left { left: -18px; top: 75px; }
+.paw.right { right: -18px; top: 75px; }
+
+.paw.covering { opacity: 1; }
+.paw.left.covering { left: 18px; }
+.paw.right.covering { right: 18px; }
+
+.tail {
+  width: 75px;
+  height: 95px;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  border-radius: 50% 50% 40% 40%;
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  z-index: -1;
+  transition: transform 0.3s ease;
+}
+
+.tail::before {
+  content: '';
+  width: 45px;
+  height: 55px;
+  background: #fff5e6;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tail.wag {
+  animation: tailWag 0.6s ease;
+}
+
+@keyframes tailWag {
+  0%,100% { transform: translateX(-50%) rotate(180deg); }
+  25% { transform: translateX(-50%) rotate(170deg); }
+  75% { transform: translateX(-50%) rotate(190deg); }
+}
+
+.fox-message {
+  text-align: center;
+  color: #636e72;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 0 8px;
+  margin-bottom: 24px; /* Increased from 20px */
+}
+
+.fox-message h3 {
+  color: #2d3436;
+  font-size: 18px;
+  margin-bottom: 12px; /* Increased from 8px */
+}
+
+/* Enhanced Mobile Responsiveness */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    gap: 24px;
+    max-width: 500px;
+    padding: 24px;
+  }
+  
+  .forms-container, .fox-section {
+    width: 100%;
+    padding: 24px 20px;
+  }
+  
+  .form-card {
+    position: static;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    display: none;
+    margin-bottom: 0;
+  }
+  
+  .form-card.active {
+    display: block;
+    position: static;
+    transform: none;
+  }
+  
+  .form-card.hidden {
+    display: none;
+    position: static;
+    transform: none;
+  }
+  
+  .forms-container {
+    min-height: auto;
+    position: relative;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  
+  /* Extra spacing for mobile */
+  .input-group {
+    margin-bottom: 22px; /* Even more space on mobile */
+  }
+  
+  .submit-btn {
+    margin-top: 16px; /* More space above button */
+    margin-bottom: 12px; /* More space below button */
+  }
+  
+  .forgot-password {
+    margin-top: 24px; /* More space for forgot password */
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+  
+  .container {
+    gap: 20px;
+    padding: 20px;
+    border-radius: 20px;
+  }
+  
+  .fox-section, .form-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+  
+  /* Even more spacing for very small screens */
+  .input-group {
+    margin-bottom: 24px;
+  }
+  
+  .submit-btn {
+    margin-top: 20px;
+    margin-bottom: 16px;
+  }
+  
+  .forgot-password {
+    margin-top: 28px;
+  }
+  
+  .register-btn {
+    margin-top: 28px;
+  }
+  
+  .fox-container {
+    width: 140px;
+    height: 180px;
+  }
+  
+  .fox-face {
+    width: 110px;
+    height: 110px;
+    top: 50px;
+  }
+  
+  .white-patch {
+    width: 75px;
+    height: 80px;
+    top: 45px;
+  }
+  
+  .ear {
+    width: 40px;
+    height: 60px;
+  }
+  
+  .ear.left {
+    left: 8px;
+  }
+  
+  .ear.right {
+    right: 8px;
+  }
+  
+  .eye {
+    width: 14px;
+    height: 20px;
+    top: 28px;
+  }
+  
+  .eye.left {
+    left: 18px;
+  }
+  
+  .eye.right {
+    right: 18px;
+  }
+  
+  .nose {
+    top: 52px;
+  }
+  
+  .mouth {
+    top: 60px;
+  }
+  
+  .whisker {
+    top: 55px;
+  }
+  
+  .whisker.left-1 { left: -28px; }
+  .whisker.left-2 { left: -25px; top: 62px; }
+  .whisker.right-1 { right: -28px; }
+  .whisker.right-2 { right: -25px; top: 62px; }
+  
+  .paw {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .paw.left { top: 70px; }
+  .paw.right { top: 70px; }
+  
+  .tail {
+    width: 65px;
+    height: 85px;
+  }
+  
+  h2 {
+    font-size: 20px;
+  }
+  
+  .fox-message h3 {
+    font-size: 16px;
+  }
+  
+  .fox-message {
+    font-size: 13px;
+  }
+  
+  .social-buttons {
+    flex-direction: column;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .fox-section, .form-card {
+    padding: 16px 12px;
+  }
+  
+  /* Maximum spacing for smallest screens */
+  .input-group {
+    margin-bottom: 26px;
+  }
+  
+  .submit-btn {
+    margin-top: 24px;
+    margin-bottom: 20px;
+  }
+  
+  .forgot-password {
+    margin-top: 32px;
+  }
+  
+  .register-btn {
+    margin-top: 32px;
+  }
+  
+  .fox-container {
+    width: 120px;
+    height: 160px;
+  }
+  
+  .fox-face {
+    width: 100px;
+    height: 100px;
+    top: 45px;
+  }
+  
+  .white-patch {
+    width: 65px;
+    height: 70px;
+    top: 40px;
+  }
+  
+  input, .submit-btn, .register-btn, .social-btn {
+    font-size: 14px;
+  }
+}
